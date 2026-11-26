@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+let js=await fs.readFile('dist/app.js','utf8');
+js="import {mountHelmetGallery} from './helmet-gallery.js';\n"+js;
+js=js.replace(/^\$\('#helmet-grid'\)\.innerHTML=.*$/m,'mountHelmetGallery({showReader,escape});');
+await fs.writeFile('dist/app.js',js);
+let h=await fs.readFile('dist/index.html','utf8');
+h=h.replace('Шлем как автопортрет.<br>Четыре дизайна из коллекции Ландо.','50 вариантов. 42 спецдизайна.<br>У каждого рисунка есть своя история.');
+await fs.writeFile('dist/index.html',h);
+await fs.appendFile('.gitignore','\nhelmet-research/\n*-reference.html\n');
+console.log('New helmet gallery connected');

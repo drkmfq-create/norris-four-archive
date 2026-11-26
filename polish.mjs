@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+let js=await fs.readFile('dist/app.js','utf8');
+js=js.replace('<br>Исторический материал. Статистика текущего сезона здесь не обновляется в реальном времени.','');
+js=js.replace('Официальная галерея ↗','Дополнительный источник ↗');
+js=js.replace('3D-модель MCL39: shunqi, просмотр через Sketchfab.', 'Фронтальный портрет и геометрия вступительного шлема: материалы официального сайта Ландо / OFF+BRAND. Собственная постановка сцены, света и анимаций; Three.js (MIT). 3D-модель MCL39: shunqi, просмотр через Sketchfab.');
+await fs.writeFile('dist/app.js',js);
+let experience=await fs.readFile('dist/experience.js','utf8');
+experience=experience.replace("toggle.setAttribute('aria-pressed',String(!!manual));portraitScene", "toggle.setAttribute('aria-pressed',String(!!manual));hero.style.setProperty('--night',manual?'.85':'0');portraitScene");
+await fs.writeFile('dist/experience.js',experience);
+console.log('Reader and reduced-motion mode polished');

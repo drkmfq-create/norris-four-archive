@@ -1,0 +1,614 @@
+{
+  "images": [
+    {
+      "before": "archive/beginning.jpg",
+      "after": "archive/beginning.webp",
+      "originalBytes": 98089,
+      "bytes": 97266,
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "before": "archive/carlando.jpg",
+      "after": "archive/carlando.webp",
+      "originalBytes": 221953,
+      "bytes": 187208,
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "before": "archive/golf.jpg",
+      "after": "archive/golf.webp",
+      "originalBytes": 6351137,
+      "bytes": 148834,
+      "width": 4929,
+      "height": 3286
+    },
+    {
+      "before": "archive/helmets.jpg",
+      "after": "archive/helmets.webp",
+      "originalBytes": 887807,
+      "bytes": 501872,
+      "width": 1440,
+      "height": 1800
+    },
+    {
+      "before": "archive/karting.jpg",
+      "after": "archive/karting.webp",
+      "originalBytes": 93016,
+      "bytes": 92538,
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "before": "archive/minimax.jpg",
+      "after": "archive/minimax.webp",
+      "originalBytes": 63950,
+      "bytes": 40788,
+      "width": 500,
+      "height": 400
+    },
+    {
+      "before": "archive/photography.jpg",
+      "after": "archive/photography.webp",
+      "originalBytes": 96995,
+      "bytes": 75496,
+      "width": 1350,
+      "height": 900
+    },
+    {
+      "before": "archive/quadrant.png",
+      "after": "archive/quadrant.webp",
+      "originalBytes": 366915,
+      "bytes": 34876,
+      "width": 624,
+      "height": 351
+    },
+    {
+      "before": "archive/renault.jpg",
+      "after": "archive/renault.webp",
+      "originalBytes": 55201,
+      "bytes": 31834,
+      "width": 940,
+      "height": 450
+    },
+    {
+      "before": "archive/worldkart.jpg",
+      "after": "archive/worldkart.webp",
+      "originalBytes": 1951278,
+      "bytes": 242800,
+      "width": 3500,
+      "height": 2329
+    },
+    {
+      "before": "fan-collage.png",
+      "after": "fan-collage.webp",
+      "originalBytes": 1253039,
+      "bytes": 246748,
+      "width": 736,
+      "height": 1104
+    },
+    {
+      "before": "fan-grid.png",
+      "after": "fan-grid.webp",
+      "originalBytes": 3190498,
+      "bytes": 185902,
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "before": "helmets/2020-abu-dhabi.jpg",
+      "after": "helmets/2020-abu-dhabi.webp",
+      "originalBytes": 241010,
+      "bytes": 179634,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2020-bahrain.jpg",
+      "after": "helmets/2020-bahrain.webp",
+      "originalBytes": 194676,
+      "bytes": 111128,
+      "width": 1145,
+      "height": 763
+    },
+    {
+      "before": "helmets/2020-british.jpg",
+      "after": "helmets/2020-british.webp",
+      "originalBytes": 60824,
+      "bytes": 33612,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2020-eifel.jpg",
+      "after": "helmets/2020-eifel.webp",
+      "originalBytes": 222147,
+      "bytes": 158262,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2020-emilia-romagna.jpg",
+      "after": "helmets/2020-emilia-romagna.webp",
+      "originalBytes": 259176,
+      "bytes": 172874,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2020-italian.jpg",
+      "after": "helmets/2020-italian.webp",
+      "originalBytes": 679878,
+      "bytes": 249684,
+      "width": 1717,
+      "height": 1144
+    },
+    {
+      "before": "helmets/2020-sakhir.jpg",
+      "after": "helmets/2020-sakhir.webp",
+      "originalBytes": 607318,
+      "bytes": 179216,
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "before": "helmets/2020-season-design.jpg",
+      "after": "helmets/2020-season-design.webp",
+      "originalBytes": 94345,
+      "bytes": 64606,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2020-tuscan.jpg",
+      "after": "helmets/2020-tuscan.webp",
+      "originalBytes": 50605,
+      "bytes": 25854,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2021-abu-dhabi.jpg",
+      "after": "helmets/2021-abu-dhabi.webp",
+      "originalBytes": 144750,
+      "bytes": 107178,
+      "width": 1170,
+      "height": 850
+    },
+    {
+      "before": "helmets/2021-british.jpg",
+      "after": "helmets/2021-british.webp",
+      "originalBytes": 397739,
+      "bytes": 266920,
+      "width": 2048,
+      "height": 1152
+    },
+    {
+      "before": "helmets/2021-mexico-city.jpg",
+      "after": "helmets/2021-mexico-city.webp",
+      "originalBytes": 318695,
+      "bytes": 177864,
+      "width": 1638,
+      "height": 2048
+    },
+    {
+      "before": "helmets/2021-monaco.jpg",
+      "after": "helmets/2021-monaco.webp",
+      "originalBytes": 277537,
+      "bytes": 147026,
+      "width": 2048,
+      "height": 1364
+    },
+    {
+      "before": "helmets/2021-season-design.jpg",
+      "after": "helmets/2021-season-design.webp",
+      "originalBytes": 56899,
+      "bytes": 31240,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2021-turkish.jpg",
+      "after": "helmets/2021-turkish.webp",
+      "originalBytes": 373581,
+      "bytes": 125398,
+      "width": 1408,
+      "height": 828
+    },
+    {
+      "before": "helmets/2021-united-states.jpg",
+      "after": "helmets/2021-united-states.webp",
+      "originalBytes": 391550,
+      "bytes": 173724,
+      "width": 1920,
+      "height": 1279
+    },
+    {
+      "before": "helmets/2022-miami.jpg",
+      "after": "helmets/2022-miami.webp",
+      "originalBytes": 307783,
+      "bytes": 196882,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2022-season-design.jpg",
+      "after": "helmets/2022-season-design.webp",
+      "originalBytes": 56234,
+      "bytes": 30626,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2023-miami.jpg",
+      "after": "helmets/2023-miami.webp",
+      "originalBytes": 119932,
+      "bytes": 50334,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2023-monaco.jpg",
+      "after": "helmets/2023-monaco.webp",
+      "originalBytes": 131734,
+      "bytes": 117246,
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "before": "helmets/2023-season-design.jpg",
+      "after": "helmets/2023-season-design.webp",
+      "originalBytes": 70661,
+      "bytes": 41536,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2024-hungarian.jpg",
+      "after": "helmets/2024-hungarian.webp",
+      "originalBytes": 183282,
+      "bytes": 80820,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2024-japanese.jpg",
+      "after": "helmets/2024-japanese.webp",
+      "originalBytes": 41307,
+      "bytes": 19430,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2024-monaco.jpg",
+      "after": "helmets/2024-monaco.webp",
+      "originalBytes": 137352,
+      "bytes": 80470,
+      "width": 720,
+      "height": 900
+    },
+    {
+      "before": "helmets/2024-season-design.jpg",
+      "after": "helmets/2024-season-design.webp",
+      "originalBytes": 81124,
+      "bytes": 48646,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2024-singapore.jpg",
+      "after": "helmets/2024-singapore.webp",
+      "originalBytes": 169025,
+      "bytes": 90448,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2025-japanese.jpg",
+      "after": "helmets/2025-japanese.webp",
+      "originalBytes": 48749,
+      "bytes": 35874,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2025-las-vegas.jpg",
+      "after": "helmets/2025-las-vegas.webp",
+      "originalBytes": 121719,
+      "bytes": 92780,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2025-miami.jpg",
+      "after": "helmets/2025-miami.webp",
+      "originalBytes": 292952,
+      "bytes": 184962,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2025-season-design.jpg",
+      "after": "helmets/2025-season-design.webp",
+      "originalBytes": 97029,
+      "bytes": 79012,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2025-united-states.jpg",
+      "after": "helmets/2025-united-states.webp",
+      "originalBytes": 282868,
+      "bytes": 177726,
+      "width": 959,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2026-canadian.jpg",
+      "after": "helmets/2026-canadian.webp",
+      "originalBytes": 223133,
+      "bytes": 114560,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2026-monaco.jpg",
+      "after": "helmets/2026-monaco.webp",
+      "originalBytes": 136790,
+      "bytes": 117212,
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2026-season-design.jpg",
+      "after": "helmets/2026-season-design.webp",
+      "originalBytes": 64392,
+      "bytes": 42086,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "before": "helmets/2026-singapore.jpg",
+      "after": "helmets/2026-singapore.webp",
+      "originalBytes": 143525,
+      "bytes": 110148,
+      "width": 899,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2026-spanish.jpg",
+      "after": "helmets/2026-spanish.webp",
+      "originalBytes": 131977,
+      "bytes": 98846,
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "before": "helmets/2026-united-states.jpg",
+      "after": "helmets/2026-united-states.webp",
+      "originalBytes": 58322,
+      "bytes": 47750,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "before": "helmets/liberty-detail.jpg",
+      "after": "helmets/liberty-detail.webp",
+      "originalBytes": 303505,
+      "bytes": 220604,
+      "width": 1317,
+      "height": 1646
+    },
+    {
+      "before": "helmets/mugello-detail.jpg",
+      "after": "helmets/mugello-detail.webp",
+      "originalBytes": 80705,
+      "bytes": 60430,
+      "width": 1218,
+      "height": 762
+    },
+    {
+      "before": "helmets/vegas-store.jpg",
+      "after": "helmets/vegas-store.webp",
+      "originalBytes": 160528,
+      "bytes": 78674,
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "before": "miami-celebration.jpg",
+      "after": "miami-celebration.webp",
+      "originalBytes": 265682,
+      "bytes": 110916,
+      "width": 2560,
+      "height": 1439
+    },
+    {
+      "before": "monster-art.jpg",
+      "after": "monster-art.webp",
+      "originalBytes": 37344,
+      "bytes": 31046,
+      "width": 1200,
+      "height": 628
+    },
+    {
+      "before": "monster-brand.png",
+      "after": "monster-brand.webp",
+      "originalBytes": 3008675,
+      "bytes": 442864,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "before": "monster-can.jpg",
+      "after": "monster-can.webp",
+      "originalBytes": 77306,
+      "bytes": 55686,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "before": "pin-wall-1.jpg",
+      "after": "pin-wall-1.webp",
+      "originalBytes": 62926,
+      "bytes": 44578,
+      "width": 736,
+      "height": 902
+    },
+    {
+      "before": "pin-wall-2.jpg",
+      "after": "pin-wall-2.webp",
+      "originalBytes": 344794,
+      "bytes": 261688,
+      "width": 1023,
+      "height": 1537
+    },
+    {
+      "before": "pin-wall-3.png",
+      "after": "pin-wall-3.webp",
+      "originalBytes": 2225866,
+      "bytes": 536028,
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "before": "pin-wall-5.jpg",
+      "after": "pin-wall-5.webp",
+      "originalBytes": 335532,
+      "bytes": 119060,
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "before": "pin-wall-6.jpg",
+      "after": "pin-wall-6.webp",
+      "originalBytes": 97538,
+      "bytes": 65994,
+      "width": 794,
+      "height": 1123
+    },
+    {
+      "before": "pin-wall-7.jpg",
+      "after": "pin-wall-7.webp",
+      "originalBytes": 428838,
+      "bytes": 267526,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "before": "pin-wall-8.jpg",
+      "after": "pin-wall-8.webp",
+      "originalBytes": 142033,
+      "bytes": 101194,
+      "width": 736,
+      "height": 1308
+    },
+    {
+      "before": "pinterest-poster.png",
+      "after": "pinterest-poster.webp",
+      "originalBytes": 3846584,
+      "bytes": 562312,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "before": "supplied-art-1.png",
+      "after": "supplied-art-1.webp",
+      "originalBytes": 479437,
+      "bytes": 33192,
+      "width": 1136,
+      "height": 676
+    },
+    {
+      "before": "supplied-art-2.png",
+      "after": "supplied-art-2.webp",
+      "originalBytes": 19819,
+      "bytes": 2752,
+      "width": 496,
+      "height": 237
+    },
+    {
+      "before": "supplied-art-3.png",
+      "after": "supplied-art-3.webp",
+      "originalBytes": 612445,
+      "bytes": 65110,
+      "width": 897,
+      "height": 925
+    },
+    {
+      "before": "supplied-art-4.png",
+      "after": "supplied-art-4.webp",
+      "originalBytes": 201920,
+      "bytes": 23816,
+      "width": 387,
+      "height": 507
+    },
+    {
+      "before": "supplied-art-5.png",
+      "after": "supplied-art-5.webp",
+      "originalBytes": 78184,
+      "bytes": 6206,
+      "width": 422,
+      "height": 500
+    },
+    {
+      "before": "supplied-art-6.png",
+      "after": "supplied-art-6.webp",
+      "originalBytes": 331695,
+      "bytes": 36118,
+      "width": 500,
+      "height": 870
+    },
+    {
+      "before": "title-2025/02.jpg",
+      "after": "title-2025/02.webp",
+      "originalBytes": 3988658,
+      "bytes": 428292,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "before": "title-2025/03.jpg",
+      "after": "title-2025/03.webp",
+      "originalBytes": 52423,
+      "bytes": 39068,
+      "width": 640,
+      "height": 360
+    },
+    {
+      "before": "title-2025/04.jpg",
+      "after": "title-2025/04.webp",
+      "originalBytes": 561385,
+      "bytes": 151236,
+      "width": 3961,
+      "height": 2789
+    },
+    {
+      "before": "title-2025/05.jpg",
+      "after": "title-2025/05.webp",
+      "originalBytes": 4599145,
+      "bytes": 364432,
+      "width": 4800,
+      "height": 3200
+    },
+    {
+      "before": "title-2025/09.jpg",
+      "after": "title-2025/09.webp",
+      "originalBytes": 3553260,
+      "bytes": 208062,
+      "width": 5410,
+      "height": 3607
+    },
+    {
+      "before": "title-2025/11.jpg",
+      "after": "title-2025/11.webp",
+      "originalBytes": 3592635,
+      "bytes": 132812,
+      "width": 4532,
+      "height": 3021
+    }
+  ],
+  "before": 51389360,
+  "after": 10397472
+}

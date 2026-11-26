@@ -1,0 +1,1 @@
+{"name":"norris-four-archive","version":"2.0.0","private":true,"type":"module","scripts":{"dev":"node server.mjs","check":"node --check dist/app.js && node --check dist/data.js && node --check dist/experience.js && node --check dist/information.js && node --check dist/portrait.js"},"devDependencies":{"sharp":"^0.35.5"}}

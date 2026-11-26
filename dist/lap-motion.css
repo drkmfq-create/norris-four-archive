@@ -1,0 +1,286 @@
+/* Motion belongs to the picture or a decorative layer. Copy and controls stay put. */
+.timeline-card {
+  --camera-bank: 0;
+  --camera-direction: 1;
+  perspective: 950px;
+}
+.timeline-card:nth-child(even) {
+  --camera-direction: -1;
+}
+.lap-lights {
+  display: flex;
+  gap: clamp(8px, 1.35vw, 20px);
+  border-top: 1px solid #d4ff0040;
+  padding: 14px 0 19px;
+}
+.lap-lights i {
+  display: block;
+  width: clamp(14px, 2vw, 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #a9c518;
+  box-shadow: inset 0 0 0 3px #1117;
+}
+.lap-lights i:nth-child(2) { --light-delay: 100ms; }
+.lap-lights i:nth-child(3) { --light-delay: 200ms; }
+.lap-lights i:nth-child(4) { --light-delay: 300ms; }
+.lap-lights i:nth-child(5) { --light-delay: 400ms; }
+
+.season-chart button {
+  isolation: isolate;
+  --bar-glow: #d4ff00;
+}
+.season-chart button:nth-last-child(-n+2) {
+  --bar-glow: #ff7c27;
+}
+.season-chart button::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 8% 0;
+  background: repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 18px);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.season-chart button:is(:hover,:focus-visible)::after {
+  opacity: 1;
+}
+.season-chart .season-bar {
+  position: relative;
+  overflow: hidden;
+}
+.season-chart .season-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+  background: linear-gradient(transparent, var(--bar-glow));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.identity-board::after,
+.model-stage .garage-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, #d4ff004d 49%, #d4ff00 50%, transparent 51%);
+  opacity: 0;
+  pointer-events: none;
+}
+.identity-board::after {
+  background: linear-gradient(90deg, transparent 47%, #1116 49%, #111 50%, transparent 51%);
+}
+.model-stage:has(iframe) .garage-grid::after { display: none; }
+.fun-card .fun-visual:not(.lap-visible) .radio-wave i { animation-play-state: paused; }
+.fun-card .fun-visual.lap-visible .radio-wave i { animation-play-state: running; }
+.fun-play { transition: rotate .3s, scale .3s; }
+.fun-visual:is(:hover,:focus-visible) .fun-play { rotate: -14deg; scale: 1.14; }
+
+.lap-finish {
+  background: #d4ff00;
+  color: #111;
+  overflow: clip;
+  padding: clamp(12px, 3vw, 44px);
+}
+.lap-finish-board {
+  position: relative;
+  display: grid;
+  min-height: clamp(420px, 75svh, 800px);
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #111;
+  place-items: center;
+}
+.lap-finish-photos {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  background: #111;
+  z-index: -2;
+}
+.lap-finish-photos > button {
+  min-height: 0;
+  overflow: hidden;
+  --tile-x: -24%;
+  --tile-y: -17%;
+  --tile-tilt: -18deg;
+  --tile-range: 75%;
+}
+.lap-finish-photos > button:nth-child(3n+2) {
+  --tile-x: 0%;
+  --tile-tilt: 0deg;
+  --tile-range: 94%;
+}
+.lap-finish-photos > button:nth-child(3n) {
+  --tile-x: 24%;
+  --tile-tilt: 18deg;
+}
+.lap-finish-photos > button:nth-child(n+4) {
+  --tile-y: 20%;
+  --tile-range: 110%;
+}
+.lap-finish-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+}
+.lap-finish-checkers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, #111c, #1114 57%, #1119),
+    repeating-conic-gradient(#1113 0% 25%, transparent 0% 50%) 0 0 / 64px 64px;
+}
+.lap-finish h2 {
+  color: #fffef8;
+  font-size: clamp(55px, 12vw, 210px);
+  line-height: .85;
+  text-align: center;
+  padding: 22px;
+  text-shadow: 0 4px 20px #111a;
+}
+.lap-finish h2 em { color: #d4ff00; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-enabled .timeline-card img {
+    rotate: y calc(var(--camera-bank) * var(--camera-direction) * 15deg);
+    scale: calc(1.02 + var(--camera-bank) * .13);
+    transition: none;
+  }
+  .fan-poster { perspective: 950px; }
+  .lap-lights.lap-visible i {
+    animation: lap-start 1.1s var(--light-delay, 0ms) both;
+  }
+  .season-chart.lap-visible .season-bar::after {
+    animation: lap-telemetry 1.15s var(--bar-delay, 0ms) both;
+  }
+  .model-stage.lap-visible .garage-grid::after {
+    animation: lap-scan 1.7s cubic-bezier(.35, .2, .22, 1) both;
+  }
+  .identity-board.lap-visible::after {
+    animation: lap-probe 1.5s cubic-bezier(.35, .2, .22, 1) both;
+  }
+  .lap-finish.lap-visible h2 {
+    animation: lap-title .85s cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .feature-visual.test { view-timeline: --lap-test block; }
+    #longread .test-art svg {
+      animation: lap-circuit linear both;
+      animation-timeline: --lap-test;
+      animation-range: entry 10% cover 55%;
+    }
+    .file-visual,
+    .helmet-photo {
+      view-timeline: --lap-card block;
+    }
+    #archive .file-visual img {
+      --entry-clip: polygon(0 0, 20% 0, 12% 100%, 0 100%);
+      animation: lap-file linear both;
+      animation-timeline: --lap-card;
+      animation-range: entry 5% entry 90%;
+    }
+    #archive .archive-row:nth-child(3n + 2) .file-visual img {
+      --entry-clip: polygon(58% 0, 100% 0, 100% 100%, 83% 100%);
+    }
+    #archive .archive-row:nth-child(3n) .file-visual img {
+      --entry-clip: polygon(0 44%, 100% 44%, 100% 57%, 0 57%);
+    }
+    #helmets .helmet-photo img {
+      --helmet-spin: 28deg;
+      animation: lap-helmet linear both;
+      animation-timeline: --lap-card;
+      animation-range: entry 3% entry 95%;
+    }
+    #helmets .helmet-card:nth-child(even) .helmet-photo img { --helmet-spin: -28deg; }
+    .offtrack-visual { view-timeline: --lap-offtrack block; }
+    .offtrack-visual > img {
+      animation: lap-pan linear both;
+      animation-timeline: --lap-offtrack;
+      animation-range: cover 0% cover 93%;
+    }
+    .lap-finish { view-timeline: --lap-finish block; }
+    .lap-finish-photos > button {
+      animation: lap-tile linear both;
+      animation-timeline: --lap-finish;
+      animation-range: entry 4% entry var(--tile-range);
+    }
+    .lap-finish-checkers {
+      animation: lap-checkers linear both;
+      animation-timeline: --lap-finish;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes lap-start {
+  0% { background: #282828; }
+  16%, 55% { background: #ee532c; }
+  85%, 100% { background: #c8ed13; }
+}
+@keyframes lap-telemetry {
+  from { translate: 0 220%; opacity: 0; }
+  35% { opacity: .85; }
+  to { translate: 0 -100%; opacity: 0; }
+}
+@keyframes lap-scan {
+  from { translate: 0 -52%; opacity: 0; }
+  25%, 70% { opacity: .8; }
+  to { translate: 0 54%; opacity: 0; }
+}
+@keyframes lap-probe {
+  from { translate: -52% 0; opacity: 0; }
+  25%, 70% { opacity: .8; }
+  to { translate: 54% 0; opacity: 0; }
+}
+@keyframes lap-title {
+  from { clip-path: inset(43% 0 43%); opacity: .35; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+@keyframes lap-file {
+  from { clip-path: var(--entry-clip); opacity: .55; scale: 1.18; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; scale: 1; }
+}
+@keyframes lap-helmet {
+  from { transform: perspective(650px) rotateY(var(--helmet-spin)) translateY(16%) scale(.72); opacity: .35; }
+  to { transform: perspective(650px) rotateY(0) translateY(0) scale(1); opacity: 1; }
+}
+@keyframes lap-pan {
+  from { transform: scale(1.34) translate3d(-5%, 6%, 0); }
+  to { transform: scale(1.12) translate3d(3%, -3%, 0); }
+}
+@keyframes lap-tile {
+  from { transform: perspective(850px) translate3d(var(--tile-x), var(--tile-y), 0) rotateY(var(--tile-tilt)) scale(.77); }
+  to { transform: perspective(850px) translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+}
+@keyframes lap-circuit {
+  from { stroke-dashoffset: 1700; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lap-checkers {
+  from { transform: scale(1.22) translateX(-8%); }
+  to { transform: scale(1) translateX(0); }
+}
+
+@media (max-width: 650px) {
+  .lap-finish-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fun-play { transition: none; }
+  .fun-card .fun-visual.lap-visible .radio-wave i { animation-play-state: paused; }
+}

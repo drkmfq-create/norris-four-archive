@@ -1,0 +1,27 @@
+/* Navigation stays out of the portrait-to-story composition. */
+.cinema-enabled .chapter-bar{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-115%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s}
+.cinema-enabled.nav-ready:not(.nav-descending) .chapter-bar,.cinema-enabled .chapter-bar:focus-within{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.motion-photograph{transition:scale .65s cubic-bezier(.16,1,.3,1);transform-origin:50% 55%}
+.motion-photograph.photo-is-hovered{scale:1.035}
+.helmet-photo,.fun-visual,.archive-cover,.culture-photo,.feature-visual,.offtrack-visual{overflow:hidden}
+.section-label,.personal-label{transform-origin:0 50%}
+.machine-list button,.end-grid nav>a{transition:background .3s,color .3s,padding .4s}
+.machine-list button:hover,.end-grid nav>a:hover{padding-left:25px;background:#d4ff0018}
+.text-link span,.archive-row .row-arrow,.helmet-card .helmet-arrow{display:inline-block;transition:translate .35s,rotate .35s}
+.text-link:hover span,.archive-row:hover .row-arrow,.helmet-card:hover .helmet-arrow{translate:4px -4px;rotate:8deg}
+@media(prefers-reduced-motion:reduce){.motion-photograph{transition:none!important;scale:1!important;rotate:0deg!important}.chapter-bar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}}
+/* Animate artwork around text, keeping glyphs on their native raster grid. */
+.js .reveal,.js .reveal.visible{transform:none;transition:opacity .5s ease}
+.cinema-enabled #profile .section-label{clip-path:none}
+.timeline-card>span,.timeline-card>strong,.timeline-card h3,.timeline-card:nth-child(even) h3,.timeline-card p,.timeline-card button,.timeline-card small{transform:none;opacity:1;will-change:auto}
+.scrub-word{opacity:1!important;transition:color .25s ease}
+#profile .fact-sheet>*:hover{transform:none}
+.season-focus strong,.fight-scores strong{font-variant-numeric:tabular-nums}
+/* Large collages only run while visible; opaque copy panels avoid backdrop repaints. */
+.full-art-wall img,.supplied-art{animation-play-state:paused}
+.motion-active .full-art-wall img.decor-in-view,.motion-active .supplied-art.decor-in-view{animation-play-state:running}
+.manifesto-bottom>p,.milestones{backdrop-filter:none}
+#archive:before{animation:none}
+.js [data-reveal-scene] .feature-copy h3,.js [data-reveal-scene]:not(.scene-visible) .feature-copy h3,.js [data-reveal-scene] .feature-stat,.js [data-reveal-scene]:not(.scene-visible) .feature-stat{transform:none;transition:opacity .5s ease}
+.js .culture-grid article,.js .culture-grid article:not(.scene-visible){transform:none;transition:opacity .5s ease}
+.moment,.moment-title{will-change:auto}

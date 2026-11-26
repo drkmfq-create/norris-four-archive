@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';
+const sources={archive:'https://helmetarchive.com/f1/drivers/lando-norris/',official:'https://landonorris.com/on-track',mdm:'https://www.mdm-designs.co.uk/projects/lando-norris-mclaren-formula-1-driver'};
+for(const [name,url]of Object.entries(sources)){const r=await fetch(url);const html=await r.text();await fs.writeFile(name+'-reference.html',html);console.log(name,r.status,html.length);if(name==='archive'){console.log([...new Set([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).filter(u=>/helmet|norris/.test(u)))].slice(0,65).join('\n'));const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>m[1]);console.log(schemas.map(s=>s.slice(0,700)).join('\n'));}}

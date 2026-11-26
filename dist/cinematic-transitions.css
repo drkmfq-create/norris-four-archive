@@ -1,0 +1,8 @@
+/* The outgoing portrait becomes a framed scene; the next composition grows into place. */
+.cinema-enabled .hero-track{margin-bottom:-36vh;background:#111;isolation:isolate}
+.cinema-enabled .hero{transform-origin:50% 35%;backface-visibility:hidden;outline:1px solid #d4ff0040;box-shadow:0 28px 90px #0006}
+.cinema-enabled #story{position:relative;z-index:3;transform-origin:50% 10%;box-shadow:0 -20px 70px #0006}
+.cinema-enabled #profile{position:relative;z-index:4;transform-origin:50% 22%;backface-visibility:hidden;box-shadow:0 -25px 80px #0004}
+.cinema-enabled #profile .fact-sheet>div{transition:none}
+.cinema-enabled #profile .section-label{clip-path:inset(0 calc((1 - var(--air-reveal,1))*100%) 0 0)}
+@media(prefers-reduced-motion:reduce){.hero-track{margin-bottom:0!important}.hero,#story,#profile{filter:none!important;transform:none!important;opacity:1!important;border-radius:0!important}.fact-sheet>div{translate:none!important;opacity:1!important}}

@@ -1,0 +1,29 @@
+/* Offscreen artwork keeps its position while its animations sleep. */
+.has-atmosphere .full-art-wall img,.has-atmosphere .race-sticker{animation-play-state:paused}
+.has-atmosphere.motion-active .full-art-wall img,.has-atmosphere.motion-active .race-sticker{animation-play-state:running}
+.portrait-canvas{touch-action:pan-y}
+
+/* Strong, shared calls to action on the lime archive and helmet gallery. */
+#archive #show-more,#helmets #helmet-more{
+ display:flex;align-items:center;justify-content:space-between;gap:24px;
+ width:100%;min-height:84px;margin-top:46px;padding:20px 28px;
+ background:#111;color:#d4ff00;border:2px solid #111;border-radius:0;
+ font-family:var(--wide),var(--body);font-size:14px;font-weight:700;
+ line-height:1.4;letter-spacing:.04em;text-align:left;
+ box-shadow:7px 7px 0 #fffef8;
+ transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease;
+}
+#archive #show-more>span,#helmets #helmet-more:after{
+ display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+ background:#d4ff00;color:#111;border-radius:50%;font:24px/1 Arial,sans-serif;
+ transition:transform .22s ease;
+}
+#helmets #helmet-more:after{content:'↓'}
+#archive #show-more:hover,#helmets #helmet-more:hover{
+ background:#242424;transform:translate(-3px,-3px);box-shadow:10px 10px 0 #fffef8;
+}
+#archive #show-more:hover>span,#helmets #helmet-more:hover:after{transform:translateY(3px)}
+#archive #show-more:active,#helmets #helmet-more:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #fffef8}
+#archive #show-more:focus-visible,#helmets #helmet-more:focus-visible{outline:3px solid #111;outline-offset:10px}
+#archive #show-more[hidden],#helmets #helmet-more[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#archive #show-more,#helmets #helmet-more,#archive #show-more>span,#helmets #helmet-more:after{transition:none}}

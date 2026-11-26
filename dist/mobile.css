@@ -1,0 +1,233 @@
+/* Touch has the same visual chapters, with a swipe rail and a stable viewport. */
+html.compact-device { scroll-behavior: auto; }
+.compact-device .compact-atmosphere {
+  opacity: 1; contain: paint;
+  background-image: linear-gradient(#d4ff00d9,#d4ff00d9),url('/assets/mobile/backgrounds/fan-grid.webp');
+  background-size: auto,360px auto;
+}
+.compact-device #longread .compact-atmosphere {
+  background-image: linear-gradient(#eaff78d9,#eaff78d9),url('/assets/mobile/backgrounds/fan-collage.webp');
+}
+.compact-device #title-fight .compact-atmosphere {
+  background: linear-gradient(#111c,#111c),url('/assets/mobile/backgrounds/fan-grid.webp') repeat !important;
+  background-size: auto,360px auto !important;
+}
+.compact-device .compact-atmosphere .supplied-art {
+  display: block !important; width: 120px !important; height: 170px !important;
+  max-width: 38%; filter: none !important; mask-image: none !important;
+  animation: none !important; will-change: auto; box-shadow: none; opacity: .3;
+}
+.compact-device .compact-atmosphere .supplied-art:nth-child(1) { top: 5%; left: -25px; right: auto; }
+.compact-device .compact-atmosphere .supplied-art:nth-child(2) { top: 42%; left: auto; right: -25px; }
+.compact-device .compact-atmosphere .supplied-art:nth-child(3) { top: 79%; left: -25px; right: auto; }
+.compact-device #helmets .helmet-photo img,
+.compact-device #archive .file-visual img { animation: none; }
+.compact-device .story-art > img { will-change: auto; filter: none; }
+.compact-device .front-portrait { mask-image: url('/assets/mobile/head-alpha.webp'); }
+.compact-device .hero, .compact-device #story, .compact-device #profile { box-shadow: none; }
+.compact-device .fan-poster, .compact-device .identity-board { box-shadow: none; }
+.scroll-cut-fallback .home-cut-shutters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.scroll-cut-fallback .home-cut-shutters i { display: block; background: #111417; transform-origin: top; }
+.scroll-cut-fallback .home-cut-shutters i:nth-child(even) { background: #1b1e16; transform-origin: bottom; }
+.visor-touch-surface { display: none; }
+.helmet-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-top: 16px; width: 100%; text-align: left; }
+.helmet-meta .helmet-year-stamp { position: static; flex: 0 0 auto; font: 600 16px/1.3 var(--display); color: var(--ink); background: none; padding: 0; border-radius: 0; }
+.helmet-meta .helmet-event { margin: 0; flex: 1 1 70px; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 900px), (any-pointer: coarse) {
+  .visor-touch-surface {
+    display: block; position: absolute; inset: 18% 10% 19%; z-index: 4;
+    touch-action: pinch-zoom; user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+.hero[data-portrait-state="unavailable"] .visor-touch-surface { display: none; }
+@media (prefers-reduced-motion: reduce) { .visor-touch-surface { display: none; } }
+@media (pointer: coarse) {
+  .hero { touch-action: pan-y pinch-zoom; }
+  .cursor-dot { display: none; }
+  button, a, input, select, summary { -webkit-tap-highlight-color: #d4ff0033; }
+  input[type="range"] { min-height: 44px; touch-action: pan-y; }
+}
+@media (max-width: 900px) {
+  .hero-track { height: 158svh; }
+  .hero, .hero.is-pinned, .hero.is-past { height: 100svh; min-height: 0; }
+  .cinema-enabled .hero-track { margin-bottom: -20svh; }
+  .hero-stage-label { top: auto; bottom: 122px; padding: 7px 10px; max-width: 86%; }
+  .hero-stage-label > span:last-child { display: block; margin-top: 5px; }
+  .hero .hero-stage-label { font: 10px/1.5 monospace; background: #d4ff00e6; color: #111; }
+  .helmet-toggle { bottom: 64px; min-height: 44px; flex-direction: row; align-items: center; gap: 10px; }
+  .helmet-toggle-icon { width: 40px; height: 40px; }
+  .helmet-toggle > span:last-child { font-size: 11px; }
+  .hero-bottom { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .hero-phase { display: none; }
+  .hero-stamp { top: 21%; width: 66px; padding: 6px; right: 4%; }
+  .hero-stamp strong { font-size: 49px; }
+  .hero-coordinate, .hero-edition { top: 16%; }
+  .hero-type > strong { bottom: 7svh; }
+  .header { padding-top: max(18px, env(safe-area-inset-top)); }
+  .header-actions button { min-width: 44px; min-height: 44px; }
+  .chapter-bar { position: relative; top: auto; z-index: 1; overflow-x: auto; }
+  .chapter-bar > a { min-height: 44px; display: flex; align-items: center; font-size: 10px; }
+  .section { padding-inline: 6%; }
+  .section-label { font-size: 10px; line-height: 1.5; }
+  .manifesto-bottom p, .profile-sticky > p, .profile-editorial > p,
+  .apex-edition .feature-copy > p, .apex-edition .fight-episode p,
+  .culture-copy p, .offtrack-copy p, .reader-body { font-size: 16px; line-height: 1.7; }
+  .fact-sheet dt { font-size: 10px; line-height: 1.5; }
+  .fact-sheet dd { font-size: 15px; overflow-wrap: anywhere; }
+  .profile-layout { grid-template-columns: 1fr; gap: 28px; }
+  .profile-sticky { position: static; }
+  .timeline-track { height: auto !important; overflow: hidden; }
+  .timeline-pin, .timeline-pin.is-pinned, .timeline-pin.is-past {
+    position: relative; top: auto; height: auto !important; min-height: 0; padding: 40px 6% 32px;
+  }
+  .timeline-title { gap: 12px; }
+  .timeline-title h2 { font-size: clamp(27px, 7.2vw, 50px); min-width: 0; }
+  .timeline-counter { font-size: 28px; white-space: nowrap; flex-shrink: 0; }
+  .timeline-pin .section-label > span:last-child { display: none; }
+  .timeline-window { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0; padding-bottom: 14px; touch-action: pan-x pan-y; }
+  .timeline-rail { transform: none !important; height: auto; gap: 16px; will-change: auto; }
+  .timeline-card { width: min(78vw, 400px); height: 510px; min-height: 440px; scroll-snap-align: start; }
+  .timeline-card > img { clip-path: none; }
+  .timeline-card h3 { font-size: 38px; }
+  .timeline-card p { font-size: 15px; }
+  .timeline-card button { min-height: 48px; font-size: 11px; }
+  .timeline-card small { font-size: 11px; }
+  #longread .longread-title { display: block; padding: 26px 20px; box-shadow: 5px 5px 0 #111; }
+  #longread .longread-title > span { display: none; }
+  #longread .longread-title h2 { width: 100%; font-size: clamp(29px, 8vw, 60px); overflow-wrap: anywhere; }
+  #longread .longread-title h2 em { font-size: 1.1em; }
+  #longread .feature-copy { min-width: 0; padding: 24px 20px; box-shadow: 5px 5px 0 #111; }
+  .apex-edition .race-feature { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 35px; }
+  .apex-edition .feature-visual { position: relative; top: auto; height: 64svh; max-height: 620px; width: 100%; }
+  .apex-edition .feature-copy h3 { font-size: clamp(36px, 10vw, 65px); }
+  .apex-edition .fight-episodes { grid-template-columns: 1fr; gap: 44px; margin-top: 50px; }
+  .apex-edition #title-fight .fight-episode:nth-child(even) { margin-top: 0; }
+  .apex-edition .episode-image { height: 92vw; max-height: 600px; }
+  .apex-edition .fight-episode h3 { font-size: clamp(32px, 8.5vw, 50px); }
+  #title-fight .fight-intro { grid-template-columns: 1fr; gap: 28px; }
+  #title-fight .fight-intro h2 { font-size: clamp(55px, 15vw, 100px); }
+  .fight-telemetry { padding: 24px 16px; box-shadow: 5px 5px 0 #d4ff00; }
+  .chart-heading { flex-wrap: wrap; gap: 14px; }
+  .fight-scores { gap: 10px; }
+  .fight-scores strong { font-size: clamp(25px, 7vw, 40px); }
+  .fight-chart { width: 100%; }
+  .apex-edition .culture-photo { height: min(110vw, 580px); }
+  .culture-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .culture-grid article:nth-child(n) { margin-top: 0; min-width: 0; }
+  .culture-heading { display: block; }
+  .apex-edition .culture-heading h2 { font-size: clamp(32px, 8vw, 60px); }
+  .culture-symbol { display: none; }
+  .poster-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-inline: 0; }
+  .art-heading { display: block; }
+  .art-heading h2 { font-size: clamp(42px, 10vw, 76px); }
+  .art-jump { display: inline-block; margin-top: 24px; }
+  #archive-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  #archive .archive-heading h2 { font-size: clamp(40px, 14vw, 100px); }
+  #seasons .season-heading h2 { font-size: clamp(36px, 11vw, 72px); }
+  #archive .archive-heading { flex-wrap: wrap; }
+  #archive .archive-tag { font-size: 25px; }
+  input[type="search"], select { font-size: 16px; }
+  .filter-tabs button, .helmet-tabs button { min-height: 44px; font-size: 11px; }
+  #archive #show-more, #helmets #helmet-more { min-height: 64px; padding: 18px !important; font-size: 13px !important; }
+  .helmet-grid, .helmet-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .helmet-card { min-width: 0; }
+  .helmet-card > strong { font-size: clamp(18px, 4vw, 26px); overflow-wrap: anywhere; }
+  .helmet-card h3 { font-size: clamp(18px, 4.5vw, 25px); overflow-wrap: anywhere; }
+  .helmet-story { font-size: 14px; line-height: 1.6; }
+  .helmet-catalog-intro, .helmet-controls { flex-wrap: wrap; gap: 18px; align-items: center; }
+  .helmet-catalog-intro > p { font-size: 16px; }
+  .helmet-type { flex-wrap: wrap; }
+  .helmet-type button { min-height: 44px; font-size: 10px; padding: 10px; }
+  .helmet-search { flex-basis: 100%; max-width: none; }
+  .helmet-search input, .helmet-year select { font-size: 16px; }
+  .helmets-heading h2 { font-size: clamp(52px, 16vw, 92px); }
+  .helmets-heading > p { font-size: 22px; }
+  .personal-index { flex-wrap: wrap; gap: 12px 20px; padding: 24px 6%; }
+  .personal-index > span { flex-basis: 100%; }
+  .personal-index a { padding-block: 12px; }
+  .personal-section { padding: 40px 6% 55px; }
+  .personal-label { font-size: 10px; line-height: 1.6; flex-wrap: wrap; }
+  .personal-heading { display: block; padding: 32px 0; }
+  .personal-world h2, .fun-section h2 { font-size: clamp(35px, 10vw, 66px); }
+  .personal-heading > p { margin-top: 22px; font-size: 16px; }
+  .evolution-stage, .lens-layout, .identity-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .evolution-photo > img { height: min(110vw, 550px); }
+  .evolution-copy { min-height: 0; }
+  .personal-world h3 { font-size: clamp(27px, 7vw, 38px); }
+  .personal-world p, .fun-card-copy p { font-size: 16px; line-height: 1.7; }
+  .evolution-controls { flex-wrap: wrap; gap: 14px; }
+  .evolution-scrub { order: -1; flex-basis: 100%; min-width: 0; }
+  .evolution-years { flex-wrap: wrap; gap: 4px; }
+  .evolution-years button { padding: 12px 7px; font-size: 12px; }
+  .evolution-controls > button { width: 48px; height: 48px; }
+  .lens-layout { padding-top: 35px; }
+  .lens-copy h2 { font-size: clamp(54px, 18vw, 95px); }
+  .lens-print { margin: 10px 8px 50px 0; padding: 12px; }
+  .lens-print img { height: min(120vw, 580px); }
+  .lens-stamp { right: -5px; width: 100px; height: 100px; font-size: 15px; }
+  .identity-board { height: 340px; margin: 10px; }
+  .identity-board[data-mark='1'] > strong { font-size: clamp(40px, 12vw, 75px); }
+  .identity-tabs { flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .identity-tabs button { min-height: 44px; padding: 12px; }
+  #identity-panel { min-height: 0; }
+  .fun-smile { width: 85px; height: 85px; font-size: 58px; margin-top: 24px; }
+  .fun-filters { flex-wrap: wrap; }
+  .fun-filters button { min-height: 44px; padding: 12px; }
+  .fun-filters > span { flex-basis: 100%; margin-left: 0; }
+  .fun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
+  .fun-card-copy { padding: 22px 18px; }
+  .personal-heading > *, .lens-layout > *, .identity-layout > * { min-width: 0; }
+  .apex-scene { height: 190svh; min-height: 0; }
+  .apex-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  .apex-frame { width: 33vw; height: 23svh; margin-left: -16.5vw; margin-top: -11.5svh; }
+  .apex-frame figcaption { font-size: 9px; padding: 6px; }
+  .apex-scene-label { top: max(20px, env(safe-area-inset-top)); font-size: 9px; gap: 10px; }
+  .apex-scene-footer { bottom: max(20px, env(safe-area-inset-bottom)); font-size: 9px; gap: 16px; }
+  .apex-progress { width: 64px; flex-shrink: 0; }
+  .apex-caption h2 { font-size: clamp(40px, 10vw, 75px); }
+  .apex-scroll-note { display: none; }
+  .apex-champion { height: 190svh; }
+  #champion-cut .apex-giant { top: 16%; font-size: 45vw; }
+  .apex-champion .apex-frame { width: 70vw; height: 50svh; margin-left: -35vw; margin-top: -25svh; border: 0; box-shadow: none; }
+  #champion-cut .apex-caption { padding-bottom: 12svh; }
+  .apex-champion .apex-caption h2 { font-size: 10vw; }
+  .apex-vault .apex-frame { width: 49vw; height: 42svh; margin-left: -24.5vw; margin-top: -15svh; }
+  .apex-vault .apex-frame img { padding: 10px; }
+  .apex-vault .apex-caption { padding-top: 12svh; }
+  .apex-vault .apex-caption h2 { font-size: 9vw; }
+  .apex-strip.apex-running > div { animation: apex-marquee 27s linear infinite; }
+  .apex-strip { padding-block: 18px; }
+  .home-cut { height: 42svh; min-height: 230px; }
+  .reader-close { min-height: 48px; }
+}
+@media (max-width: 600px) {
+  #archive-list, .poster-wall, .fun-grid { grid-template-columns: minmax(0, 1fr); }
+  .poster-wall .fan-poster { height: min(140vw, 600px); }
+  .fight-telemetry { margin-inline: -6px; }
+  #title-fight .fight-intro { padding: 24px 18px; border-left-width: 4px; }
+  #title-fight .fight-intro figure { padding-bottom: 25px; }
+  .season-chart { padding-inline: 10px; gap: 6px; }
+  .season-chart strong { font-size: 18px; }
+  .fun-visual { height: 68vw; }
+}
+@media (max-width: 380px) {
+  .hero-stamp { display: none; }
+  .hero-edition { font-size: 7px; }
+  .hero-stage-label { font-size: 9px; }
+  .timeline-card { width: 82vw; }
+  .helmet-grid, .helmet-catalog-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .timeline-card.touch-photo-ready > img { animation: touch-photo-cut .75s cubic-bezier(.2,.74,.24,1) both; }
+}
+@keyframes touch-photo-cut {
+  from { clip-path: polygon(100% 0,100% 0,100% 100%,88% 100%); }
+  to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-scene { height: 100svh; min-height: 550px; }
+  .apex-pin { position: relative; }
+  .apex-strip.apex-running > div { animation: none; }
+  .hero-track { height: 100svh; }
+}

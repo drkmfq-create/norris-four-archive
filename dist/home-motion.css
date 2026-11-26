@@ -1,0 +1,222 @@
+/* Main-page cuts: graphic movement on the photo layers, fixed editorial text. */
+#longread .longread-title {
+  margin-top: 0;
+}
+#champion-cut .apex-scene-label {
+  border: 0;
+  padding: 0;
+  top: clamp(58px, 9svh, 100px);
+}
+#champion-cut .apex-scene-label span {
+  padding: 0;
+  color: #171b08;
+  background: none;
+  font: 500 italic clamp(19px, 2.35vw, 36px)/1.1 Georgia, serif;
+  letter-spacing: -.03em;
+}
+#champion-cut .apex-giant {
+  top: 15%;
+  font-size: clamp(210px, 34vw, 510px);
+}
+#champion-cut .apex-caption h2 em {
+  padding: 0;
+  background: none;
+  color: #e8ff52;
+}
+#champion-cut .apex-frame {
+  border: 0;
+  box-shadow: none;
+}
+#champion-cut .apex-frame figcaption {
+  background: linear-gradient(transparent, #111e);
+  padding-top: 20px;
+}
+#champion-cut .apex-scene-footer > span:not(.apex-progress) {
+  background: none;
+  color: #171b08;
+  padding: 0;
+}
+.home-cut {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(290px, 52svh, 530px);
+  background: #151711;
+  view-timeline-name: --home-cut;
+}
+.home-cut > img, .home-cut-shade, .home-cut-shutters, .home-cut-ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-cut > img {
+  object-fit: cover;
+  object-position: center 83%;
+}
+.home-cut-shade {
+  background: linear-gradient(92deg, #111c, transparent 57%), linear-gradient(0deg, #111b 0%, transparent 48%);
+}
+.home-cut-shutters {
+  display: none;
+}
+.home-cut-ink {
+  color: #d4ff00;
+  pointer-events: none;
+}
+.home-cut-ink span {
+  position: absolute;
+  left: clamp(22px, 5vw, 96px);
+  bottom: clamp(24px, 4vw, 66px);
+  font: 600 clamp(16px, 2vw, 28px)/1 monospace;
+  letter-spacing: .14em;
+}
+.home-cut-ink svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .76;
+}
+.home-cut-ink path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .home-cut-shutters {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .home-cut-shutters i {
+      display: block;
+      margin-right: -1px;
+      transform-origin: top;
+      background: linear-gradient(180deg, #111417 90%, #d4ff00);
+      animation: home-cut-open linear both;
+      animation-timeline: --home-cut;
+      animation-range: entry var(--entry-start) entry var(--entry-end);
+    }
+    .home-cut-shutters i:nth-child(even) {
+      transform-origin: bottom;
+      background: linear-gradient(0deg, #1b1e16 90%, #ff8500);
+    }
+    .home-cut-ink path {
+      animation: home-cut-line linear both;
+      animation-timeline: --home-cut;
+      animation-range: entry 30% entry 100%;
+    }
+    .home-cut-ink span {
+      animation: home-cut-mark linear both;
+      animation-timeline: --home-cut;
+      animation-range: entry 50% entry 95%;
+    }
+  }
+}
+@keyframes home-cut-open { from { transform: scaleY(1); } to { transform: scaleY(.001); opacity: 0; } }
+@keyframes home-cut-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes home-cut-mark { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 900px) {
+  #champion-cut .apex-giant { top: 23%; font-size: 38vw; }
+  .home-cut { height: clamp(240px, 38svh, 420px); }
+}
+#title-fight .fight-intro {
+  margin-top: 0;
+}
+#champion-cut .apex-caption {
+  padding-bottom: 16vh;
+}
+#champion-cut .apex-caption h2 {
+  text-shadow: 0 3px 9px #141611bf, 0 10px 36px #141611a6;
+}
+
+/* The portrait cuts into a moving collage, then resolves into the dossier. */
+#story { view-timeline-name: --story-entry; }
+.story-handoff {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(64svh, 560px);
+  z-index: -1;
+  pointer-events: none;
+}
+.story-handoff svg { display: block; width: 100%; height: 100%; }
+.story-handoff path {
+  stroke: #d4ff00;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  opacity: .6;
+  vector-effect: non-scaling-stroke;
+}
+.story-handoff path + path { stroke: #ff9d34; stroke-width: 1; opacity: .35; }
+#profile { view-timeline-name: --dossier-entry; }
+.dossier-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 6px;
+  height: 5px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dossier-ribbon i { flex: 1; background: #d4ff00; transform-origin: left; }
+.dossier-ribbon i + i { flex: .18; background: #ff9d34; }
+.dossier-ribbon i:last-child { flex: .09; background: #f4f0df; }
+.timeline-photo-flare { display: none; }
+.timeline-card > :is(span, strong, h3, p, button, small) {
+  transform: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .story-handoff path {
+      animation: home-cut-line linear both;
+      animation-timeline: --story-entry;
+      animation-range: entry 3% entry 76%;
+    }
+    .story-handoff path + path { animation-range: entry 12% entry 83%; }
+    #story .story-art {
+      animation: story-collage-entry ease-out both;
+      animation-timeline: --story-entry;
+      animation-range: entry 3% entry 64%;
+    }
+    .dossier-ribbon i {
+      animation: dossier-ribbon-entry ease-out both;
+      animation-timeline: --dossier-entry;
+      animation-range: entry 0% entry 43%;
+    }
+    .dossier-ribbon i:nth-child(2) { animation-range: entry 27% entry 49%; }
+    .dossier-ribbon i:nth-child(3) { animation-range: entry 39% entry 56%; }
+  }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .cinema-enabled #timeline .timeline-card > img {
+    --cut-top: clamp(0%, calc(110% - var(--card-reveal) * 137%), 100%);
+    --cut-bottom: clamp(0%, calc(100% - var(--card-reveal) * 110%), 100%);
+    clip-path: polygon(var(--cut-bottom) 0, 100% 0, 100% 100%, var(--cut-top) 100%);
+  }
+  .cinema-enabled #timeline .timeline-card:nth-child(even) > img {
+    clip-path: polygon(0 var(--cut-top), 100% var(--cut-bottom), 100% 100%, 0 100%);
+  }
+  .cinema-enabled .timeline-photo-flare {
+    display: block;
+    position: absolute;
+    inset: -18% auto -18% 0;
+    width: 13%;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(90deg, transparent, #ff9d3480 46%, #d4ff00d9 52%, transparent 72%);
+    transform: translateX(calc(680% - var(--card-reveal) * 790%)) skewX(-14deg);
+    opacity: clamp(0, calc(min(var(--card-reveal), 1 - var(--card-reveal)) * 1.7), .65);
+  }
+}
+@keyframes story-collage-entry {
+  from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); opacity: .3; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes dossier-ribbon-entry { from { transform: scaleX(0); } to { transform: scaleX(1); } }
